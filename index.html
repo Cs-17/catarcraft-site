@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catarcraft - Exquisite Events & Catering</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter for body, and a luxurious serif for headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Favicon - Replace with your actual favicon -->
+    <link rel="icon" href="https://placehold.co/32x32/0a192f/e6b800?text=C" type="image/png">
+
+    <style>
+        /* Custom styles to extend Tailwind */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a192f; /* Navy Blue */
+            color: #f7fafc; /* Off-white */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .gold-text {
+            color: #e6b800; /* Gold */
+        }
+        .gold-bg {
+            background-color: #e6b800; /* Gold */
+        }
+        .navy-bg {
+            background-color: #0a192f; /* Navy Blue */
+        }
+        .section {
+            display: none; /* Hide all sections by default */
+        }
+        .section.active {
+            display: block; /* Show the active section */
+        }
+        /* Simple fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        /* Styles for the gallery modal */
+        #gallery-modal {
+            transition: opacity 0.3s ease;
+        }
+        #gallery-modal .modal-content {
+            transition: transform 0.3s ease;
+            transform: scale(0.95);
+        }
+        #gallery-modal.flex {
+            opacity: 1;
+        }
+        #gallery-modal.flex .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 
+        HEADER & NAVIGATION
+    -->
+    <header class="navy-bg sticky top-0 z-50 shadow-lg shadow-black/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="nav-link text-2xl font-bold gold-text tracking-wider">CATARCRAFT</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white hover:gold-text transition duration-300">Home</a>
+                <a href="#services" class="nav-link text-white hover:gold-text transition duration-300">Services</a>
+                <a href="#work" class="nav-link text-white hover:gold-text transition duration-300">Our Work</a>
+                <a href="#testimonials" class="nav-link text-white hover:gold-text transition duration-300">Testimonials</a>
+                <a href="#contact" class="nav-link text-white hover:gold-text transition duration-300">Contact Us</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800/50 backdrop-blur-sm">
+            <a href="#home" class="nav-link block text-white text-center py-3 px-4 hover:gold-bg hover:text-navy-bg transition duration-300">Home</a>
+            <a href="#services" class="nav-link block text-white text-center py-3 px-4 hover:gold-bg hover:text-navy-bg transition duration-300">Services</a>
+            <a href="#work" class="nav-link block text-white text-center py-3 px-4 hover:gold-bg hover:text-navy-bg transition duration-300">Our Work</a>
+            <a href="#testimonials" class="nav-link block text-white text-center py-3 px-4 hover:gold-bg hover:text-navy-bg transition duration-300">Testimonials</a>
+            <a href="#contact" class="nav-link block text-white text-center py-3 px-4 hover:gold-bg hover:text-navy-bg transition duration-300">Contact Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 
+            HOME SECTION
+        -->
+        <section id="home" class="section active">
+            <div class="relative h-[80vh] bg-cover bg-center bg-fixed" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2070&auto=format&fit=crop');">
+                <div class="absolute inset-0 bg-black/60"></div>
+                <div class="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-4">
+                    <h1 class="text-4xl md:text-7xl font-bold gold-text mb-4 animate-fade-in-down">Crafting Unforgettable Moments</h1>
+                    <p class="text-lg md:text-2xl max-w-3xl animate-fade-in-up">From grand weddings to corporate galas in Kolkata, Catarcraft delivers exquisite events and world-class catering at unbeatable prices.</p>
+                    <a href="#contact" class="nav-link mt-8 px-8 py-3 gold-bg text-navy-bg font-bold rounded-lg hover:bg-yellow-400 transition duration-300 transform hover:scale-105">Get a Free Quote</a>
+                </div>
+            </div>
+            <div class="py-20 px-6 container mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 gold-text">Welcome to Catarcraft</h2>
+                <p class="max-w-4xl mx-auto text-lg text-gray-300">
+                    At Catarcraft, we believe every event is a masterpiece waiting to be created. Based in the heart of Kolkata, India, we specialize in comprehensive event management and bespoke catering services. Our passion is turning your vision into a spectacular reality, ensuring every detail is perfect and every guest is captivated.
+                </p>
+            </div>
+            <div class="bg-navy-bg py-20 px-6">
+                <div class="container mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 gold-text">Why Choose Us?</h2>
+                    <div class="grid md:grid-cols-3 gap-10 text-center">
+                        <div class="p-6 bg-gray-800/30 rounded-lg border border-gray-700 hover:border-gold-500 transition duration-300">
+                            <h3 class="text-2xl font-bold gold-text mb-3">Global Cuisine</h3>
+                            <p class="text-gray-400">Our world-renowned chefs craft authentic dishes from across the globe, tailored to your taste and event theme.</p>
+                        </div>
+                        <div class="p-6 bg-gray-800/30 rounded-lg border border-gray-700 hover:border-gold-500 transition duration-300">
+                            <h3 class="text-2xl font-bold gold-text mb-3">Flawless Execution</h3>
+                            <p class="text-gray-400">From planning to execution, our meticulous team ensures your event runs smoothly, leaving you free to enjoy the moment.</p>
+                        </div>
+                        <div class="p-6 bg-gray-800/30 rounded-lg border border-gray-700 hover:border-gold-500 transition duration-300">
+                            <h3 class="text-2xl font-bold gold-text mb-3">Affordable Luxury</h3>
+                            <p class="text-gray-400">We provide premium, luxurious experiences that respect your budget, offering the best value in Kolkata.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            SERVICES SECTION
+        -->
+        <section id="services" class="section py-20 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12 gold-text">Our Services</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-800/40 p-8 rounded-lg shadow-lg hover:shadow-gold-500/20 transition-shadow duration-300">
+                        <h3 class="text-2xl font-bold gold-text mb-4">Wedding Planning</h3>
+                        <p class="text-gray-300">Complete wedding solutions, from venue selection and decor to catering and entertainment. We make your dream wedding a reality.</p>
+                    </div>
+                    <div class="bg-gray-800/40 p-8 rounded-lg shadow-lg hover:shadow-gold-500/20 transition-shadow duration-300">
+                        <h3 class="text-2xl font-bold gold-text mb-4">Corporate Events</h3>
+                        <p class="text-gray-300">Conferences, product launches, and annual meetings. We handle all logistics to represent your brand with professionalism and class.</p>
+                    </div>
+                    <div class="bg-gray-800/40 p-8 rounded-lg shadow-lg hover:shadow-gold-500/20 transition-shadow duration-300">
+                        <h3 class="text-2xl font-bold gold-text mb-4">Government & Sport Events</h3>
+                        <p class="text-gray-300">Large-scale event management with a focus on security, protocol, and seamless execution for public and sporting functions.</p>
+                    </div>
+                    <div class="bg-gray-800/40 p-8 rounded-lg shadow-lg hover:shadow-gold-500/20 transition-shadow duration-300">
+                        <h3 class="text-2xl font-bold gold-text mb-4">Private Parties</h3>
+                        <p class="text-gray-300">Birthdays, anniversaries, and intimate gatherings. We create a personalized and memorable experience for you and your guests.</p>
+                    </div>
+                    <div class="bg-gray-800/40 p-8 rounded-lg shadow-lg hover:shadow-gold-500/20 transition-shadow duration-300">
+                        <h3 class="text-2xl font-bold gold-text mb-4">Gourmet Catering</h3>
+                        <p class="text-gray-300">Our culinary team offers a diverse menu of international and local cuisines, available for any event, anywhere in the city.</p>
+                    </div>
+                    <div class="bg-gray-800/40 p-8 rounded-lg shadow-lg hover:shadow-gold-500/20 transition-shadow duration-300">
+                        <h3 class="text-2xl font-bold gold-text mb-4">Venue Management</h3>
+                        <p class="text-gray-300">We help you find and manage the perfect venue that aligns with your event's theme, size, and budget.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            OUR WORK SECTION (GALLERY) - UPDATED
+            - Each `<a>` tag is a gallery item.
+            - `data-image`: The URL for the large image to show in the pop-up.
+            - `data-title`: The title for the pop-up caption.
+            - `data-caption`: The detailed description for the pop-up.
+            - To add a video, you would use a `data-video` attribute with a YouTube embed URL.
+        -->
+        <section id="work" class="section py-20 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12 gold-text">Our Work</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Gallery Item 1 -->
+                    <a href="#" class="gallery-item group relative overflow-hidden rounded-lg block cursor-pointer" 
+                       data-image="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop" 
+                       data-title="Corporate Gala" 
+                       data-caption="An elegant evening for a multinational corporation. We handled everything from venue decor to gourmet catering.">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop" alt="Corporate Event" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/70 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div>
+                                <h3 class="text-xl font-bold gold-text">Corporate Gala</h3>
+                                <p class="text-gray-200 text-sm">Click to view details</p>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Gallery Item 2 -->
+                    <a href="#" class="gallery-item group relative overflow-hidden rounded-lg block cursor-pointer" 
+                       data-image="https://images.unsplash.com/photo-1546027659-5435a78a8a41?q=80&w=2070&auto=format&fit=crop" 
+                       data-title="Luxury Wedding" 
+                       data-caption="A lavish wedding reception at a five-star hotel, featuring international cuisine and custom floral arrangements.">
+                        <img src="https://images.unsplash.com/photo-1546027659-5435a78a8a41?q=80&w=2070&auto=format&fit=crop" alt="Wedding Reception" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/70 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div>
+                                <h3 class="text-xl font-bold gold-text">Luxury Wedding</h3>
+                                <p class="text-gray-200 text-sm">Click to view details</p>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Gallery Item 3 -->
+                    <a href="#" class="gallery-item group relative overflow-hidden rounded-lg block cursor-pointer" 
+                       data-image="https://images.unsplash.com/photo-1619204739783-9e73a1c8b439?q=80&w=1974&auto=format&fit=crop" 
+                       data-title="Sports Event" 
+                       data-caption="VIP catering and logistics management for a major sporting tournament in Kolkata.">
+                        <img src="https://images.unsplash.com/photo-1619204739783-9e73a1c8b439?q=80&w=1974&auto=format&fit=crop" alt="Sports Event Catering" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/70 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div>
+                                <h3 class="text-xl font-bold gold-text">Sports Event</h3>
+                                <p class="text-gray-200 text-sm">Click to view details</p>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Gallery Item 4 -->
+                     <a href="#" class="gallery-item group relative overflow-hidden rounded-lg block cursor-pointer" 
+                       data-image="https://images.unsplash.com/photo-1558368362-a42a342a329d?q=80&w=2070&auto=format&fit=crop" 
+                       data-title="Birthday Celebration" 
+                       data-caption="A vibrant and fun-filled 18th birthday party with a custom theme, DJ, and interactive food stations.">
+                        <img src="https://images.unsplash.com/photo-1558368362-a42a342a329d?q=80&w=2070&auto=format&fit=crop" alt="Birthday Party" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/70 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div>
+                                <h3 class="text-xl font-bold gold-text">Birthday Celebration</h3>
+                                <p class="text-gray-200 text-sm">Click to view details</p>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Gallery Item 5 -->
+                     <a href="#" class="gallery-item group relative overflow-hidden rounded-lg block cursor-pointer" 
+                       data-image="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop" 
+                       data-title="Government Summit" 
+                       data-caption="Providing seamless event management and catering for a high-profile international government summit.">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop" alt="Government Event" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/70 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div>
+                                <h3 class="text-xl font-bold gold-text">Government Summit</h3>
+                                <p class="text-gray-200 text-sm">Click to view details</p>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Gallery Item 6 -->
+                     <a href="#" class="gallery-item group relative overflow-hidden rounded-lg block cursor-pointer" 
+                       data-image="https://images.unsplash.com/photo-1505241214222-6a1a17ff3e3f?q=80&w=2070&auto=format&fit=crop" 
+                       data-title="Outdoor Catering" 
+                       data-caption="A beautiful outdoor catering setup for a music and arts festival, serving over a thousand guests.">
+                        <img src="https://images.unsplash.com/photo-1505241214222-6a1a17ff3e3f?q=80&w=2070&auto=format&fit=crop" alt="Outdoor Catering" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/70 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div>
+                                <h3 class="text-xl font-bold gold-text">Outdoor Catering</h3>
+                                <p class="text-gray-200 text-sm">Click to view details</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            TESTIMONIALS SECTION
+        -->
+        <section id="testimonials" class="section py-20 px-6 bg-gray-800/20">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12 gold-text">What Our Clients Say</h2>
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <div class="bg-navy-bg p-8 rounded-lg border border-gray-700">
+                        <p class="text-gray-300 italic mb-4">"Catarcraft managed our annual corporate event, and it was flawless. Their attention to detail and professionalism were outstanding. Highly recommended!"</p>
+                        <p class="font-bold gold-text">- Priya Sharma</p>
+                        <p class="text-sm text-gray-400">Marketing Head, Tech Solutions Ltd.</p>
+                    </div>
+                    <div class="bg-navy-bg p-8 rounded-lg border border-gray-700">
+                        <p class="text-gray-300 italic mb-4">"The catering for our wedding was simply divine. Guests are still talking about the food! Thank you, Catarcraft, for making our day so special."</p>
+                        <p class="font-bold gold-text">- Rohan & Anjali Mehra</p>
+                        <p class="text-sm text-gray-400">Newlyweds</p>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-bold text-center mb-8 text-white">Trusted By</h3>
+                <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-6">
+                    <img src="https://placehold.co/120x60/ffffff/0a192f?text=Client+1" alt="Client Logo 1" class="h-12 filter grayscale hover:grayscale-0 transition duration-300">
+                    <img src="https://placehold.co/120x60/ffffff/0a192f?text=Client+2" alt="Client Logo 2" class="h-12 filter grayscale hover:grayscale-0 transition duration-300">
+                    <img src="https://placehold.co/120x60/ffffff/0a192f?text=Client+3" alt="Client Logo 3" class="h-12 filter grayscale hover:grayscale-0 transition duration-300">
+                    <img src="https://placehold.co/120x60/ffffff/0a192f?text=Client+4" alt="Client Logo 4" class="h-12 filter grayscale hover:grayscale-0 transition duration-300">
+                    <img src="https://placehold.co/120x60/ffffff/0a192f?text=Client+5" alt="Client Logo 5" class="h-12 filter grayscale hover:grayscale-0 transition duration-300">
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            CONTACT US SECTION
+        -->
+        <section id="contact" class="section py-20 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12 gold-text">Get In Touch</h2>
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Contact Information</h3>
+                        <div class="space-y-4 text-lg text-gray-300">
+                            <p><strong>Phone:</strong> <a href="tel:+919876543210" class="hover:gold-text">+91 98765 43210</a></p>
+                            <p><strong>Email:</strong> <a href="mailto:contact@catarcraft.com" class="hover:gold-text">contact@catarcraft.com</a></p>
+                            <p><strong>Address:</strong> 123 Park Street, Kolkata, West Bengal 700016, India</p>
+                        </div>
+                        <div class="mt-8">
+                            <h3 class="text-2xl font-bold mb-4 text-white">Follow Us</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-gray-400 hover:gold-text transition duration-300">Facebook</a>
+                                <a href="#" class="text-gray-400 hover:gold-text transition duration-300">Instagram</a>
+                                <a href="#" class="text-gray-400 hover:gold-text transition duration-300">LinkedIn</a>
+                            </div>
+                        </div>
+                        <div class="mt-8 rounded-lg overflow-hidden border-2 border-gray-700">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235839.2229562912!2d88.18268301723224!3d22.53546247343168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f882db4908f667%3A0x43e330e68f6c2cbc!2sKolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1663000000000!5m2!1sen!2sin" 
+                                width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800/40 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-6 text-white">Send Us a Message</h3>
+                        <form id="contact-form">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-300 mb-2">Full Name</label>
+                                <input type="text" id="name" name="name" class="w-full p-3 bg-gray-900 rounded border border-gray-700 focus:border-gold-500 focus:outline-none" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-300 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" class="w-full p-3 bg-gray-900 rounded border border-gray-700 focus:border-gold-500 focus:outline-none" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="service" class="block text-gray-300 mb-2">Service of Interest</label>
+                                <select id="service" name="service" class="w-full p-3 bg-gray-900 rounded border border-gray-700 focus:border-gold-500 focus:outline-none">
+                                    <option>Wedding Planning</option>
+                                    <option>Corporate Event</option>
+                                    <option>Catering</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-300 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" class="w-full p-3 bg-gray-900 rounded border border-gray-700 focus:border-gold-500 focus:outline-none" required></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full px-8 py-3 gold-bg text-navy-bg font-bold rounded-lg hover:bg-yellow-400 transition duration-300">Submit Inquiry</button>
+                            </div>
+                        </form>
+                        <p id="form-status" class="mt-4 text-center"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+        GALLERY MODAL (Lightbox)
+        This is the pop-up that appears when a gallery item is clicked. It's hidden by default.
+    -->
+    <div id="gallery-modal" class="fixed inset-0 bg-black/90 z-[60] hidden items-center justify-center p-4 opacity-0">
+        <div class="modal-content bg-gray-900/50 backdrop-blur-sm max-w-4xl w-full max-h-[90vh] rounded-lg relative p-6 border border-gray-700">
+            <!-- Close Button -->
+            <button id="modal-close-button" class="absolute -top-4 -right-4 h-10 w-10 bg-gold-500 text-navy-bg rounded-full text-2xl flex items-center justify-center leading-none">&times;</button>
+            
+            <!-- Image will be loaded here by JavaScript -->
+            <img id="modal-image" src="" alt="Event Image" class="w-full h-auto max-h-[60vh] object-contain rounded-lg mb-4">
+            
+            <!-- Caption will be loaded here by JavaScript -->
+            <div id="modal-caption" class="text-white">
+                <h3 class="text-2xl font-bold gold-text mb-2"></h3>
+                <p class="text-gray-300"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+        FOOTER
+    -->
+    <footer class="bg-gray-900/50 py-8 px-6">
+        <div class="container mx-auto text-center text-gray-400">
+            <p>&copy; <span id="current-year"></span> Catarcraft. All Rights Reserved.</p>
+            <p class="text-sm mt-2">Designed with passion in Kolkata.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Single-Page Navigation Logic ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            function showSection(hash) {
+                const targetHash = (hash && document.querySelector(hash)) ? hash : '#home';
+                sections.forEach(section => {
+                    if ('#' + section.id === targetHash) {
+                        section.classList.add('active', 'fade-in');
+                    } else {
+                        section.classList.remove('active', 'fade-in');
+                    }
+                });
+                setTimeout(() => {
+                    if (document.querySelector(targetHash)) {
+                        document.querySelector(targetHash).classList.remove('fade-in');
+                    }
+                }, 800);
+            }
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetHash = this.getAttribute('href');
+                    showSection(targetHash);
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                });
+            });
+            showSection(window.location.hash);
+            window.addEventListener('popstate', function() {
+                showSection(window.location.hash);
+            });
+
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Contact Form Submission ---
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                formStatus.textContent = 'Sending...';
+                formStatus.classList.remove('text-red-500', 'text-green-500');
+                setTimeout(() => {
+                    formStatus.textContent = 'Thank you! Your message has been sent.';
+                    formStatus.classList.add('text-green-500');
+                    contactForm.reset();
+                }, 1500);
+            });
+
+            // --- Dynamic Year in Footer ---
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // --- NEW: Gallery Modal (Lightbox) Logic ---
+            const modal = document.getElementById('gallery-modal');
+            const modalImage = document.getElementById('modal-image');
+            const modalCaptionDiv = document.getElementById('modal-caption');
+            const modalCloseButton = document.getElementById('modal-close-button');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            // Function to open the modal
+            function openModal(item) {
+                const imageUrl = item.dataset.image;
+                const title = item.dataset.title;
+                const caption = item.dataset.caption;
+                
+                modalImage.src = imageUrl;
+                modalCaptionDiv.querySelector('h3').textContent = title;
+                modalCaptionDiv.querySelector('p').textContent = caption;
+                
+                modal.classList.remove('hidden');
+                // Use a short timeout to allow the display property to apply before transitioning opacity
+                setTimeout(() => {
+                    modal.classList.add('flex');
+                }, 10);
+            }
+
+            // Function to close the modal
+            function closeModal() {
+                modal.classList.remove('flex');
+                // Wait for the transition to finish before hiding the element
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modalImage.src = ""; // Clear image to prevent flash of old image
+                }, 300);
+            }
+
+            // Add click event listeners to all gallery items
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openModal(this);
+                });
+            });
+
+            // Add click event listeners for closing the modal
+            modalCloseButton.addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) {
+                // Close modal only if the click is on the dark background overlay
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            // Add keyboard support to close modal with Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
